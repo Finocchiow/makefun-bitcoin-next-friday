@@ -35,6 +35,7 @@ def main() -> None:
     assert LINE.count("$") == 1, "exactly one USD number"
     target = output_dir()
     target.mkdir(parents=True, exist_ok=True)
+    # No trailing newline: the line is the whole entry, byte for byte.
     (target / "entry.txt").write_text(LINE, encoding="utf-8")
     print(f"entry.txt written ({len(LINE)} characters)")
 
